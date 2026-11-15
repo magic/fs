@@ -342,7 +342,17 @@ update dependencies
 
 - update dependencies
 
-##### 0.0.40 - unreleased
+##### 0.0.40
+
+- fix types
+- update dependencies
+
+##### 0.0.41
+
+- better types
+- update dependencies
+
+##### 0.0.42 - unreleased
 
 ...
 

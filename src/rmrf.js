@@ -14,11 +14,10 @@ const libName = '@magic/fs.rmrf'
  *
  * @throws {Error} If the argument is invalid, outside cwd, or fs operations fail.
  * @param {string} dir
- * @param {object} [opts]
- * @param {boolean} [opts.dryRun]
+ * @param {import('node:fs').RmOptions & { dryRun?: boolean }} [rmrfOptions]
  * @returns {Promise<boolean | undefined>}
  */
-export const rmrf = async (dir, opts = {}) => {
+export const rmrf = async (dir, rmrfOptions = {}) => {
   if (is.empty(dir)) {
     throw error(`${libName}: expecting a non-empty argument.`, 'E_DIR_EMPTY')
   }
@@ -36,8 +35,18 @@ export const rmrf = async (dir, opts = {}) => {
   }
 
   try {
-    if (!opts.dryRun) {
-      await fs.rm(dir, { recursive: true, force: true })
+    const { dryRun, ...options } = rmrfOptions
+
+    if (is.undefined(options.recursive)) {
+      options.recursive = true
+    }
+
+    if (is.undefined(options.force)) {
+      options.force = true
+    }
+
+    if (!dryRun) {
+      await fs.rm(dir, options)
     }
     return true
   } catch (e) {

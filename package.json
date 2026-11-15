@@ -40,7 +40,9 @@
     "serve": "magic serve",
     "dev": "magic dev",
     "tsc": "tsc --noEmit",
-    "check": "npm run tsc"
+    "tsc:test": "tsc --noEmit -p tsconfig.test.json",
+    "lint": "lint",
+    "check": "npm run tsc && npm run tsc:test && npm run lint"
   },
   "dependencies": {
     "@magic/deep": "0.1.23",
@@ -57,7 +59,8 @@
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.161",
     "@magic/format": "0.0.79",
-    "@magic/test": "0.3.55",
+    "@magic/lint": "0.0.5",
+    "@magic/test": "0.3.56",
     "@types/node": "26.6.6",
     "typescript": "npm:@typescript/typescript6"
   },

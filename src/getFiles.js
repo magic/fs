@@ -19,14 +19,9 @@ export const getFiles = async (dir, options = {}) => {
     }
   }
 
-  let {
-    minDepth = 0,
-    maxDepth = false,
-    depth = false,
-    extension = false,
-    ext = false,
-    root,
-  } = options
+  let { minDepth = 0, maxDepth = false, extension = false, root } = options
+
+  const { depth = false, ext = false } = options
 
   if (ext && !extension) {
     extension = ext

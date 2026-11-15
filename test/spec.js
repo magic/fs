@@ -244,7 +244,7 @@ export default [
     fn: () => {
       let result = []
       if (fns.length > Object.keys(fs).length) {
-        result = fns.filter(f => !fs.hasOwnProperty(f))
+        result = fns.filter(f => !Object.prototype.hasOwnProperty.call(fs, f))
 
         if (result.length > 0) {
           log.warn('Spec: functions not expected', result)

@@ -5,7 +5,7 @@ import { getFileType } from '../src/getFileType.js'
 
 export default [
   {
-    fn: Object.entries(mimes).filter(([ext, type]) => ext !== getFileType(`file.${ext}`)),
+    fn: Object.entries(mimes).filter(([ext]) => ext !== getFileType(`file.${ext}`)),
     expect: is.empty,
     info: 'getFileType handles all defined contentTypes correctly',
   },

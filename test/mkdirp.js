@@ -1,4 +1,4 @@
-import { tryCatch, is } from '@magic/test'
+import { tryCatch } from '@magic/test'
 
 import path from 'path'
 

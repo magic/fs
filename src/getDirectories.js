@@ -26,7 +26,8 @@ export const getDirectories = async (dir, options = {}) => {
     }
   }
 
-  let { minDepth, maxDepth = false, depth, root, noRoot = false } = options
+  const { depth, noRoot = false } = options
+  let { minDepth, maxDepth = false, root } = options
 
   // Only apply depth === false logic if explicitly passed, not if undefined
   const depthExplicitlyFalse = 'depth' in options && depth === false
@@ -63,7 +64,7 @@ export const getDirectories = async (dir, options = {}) => {
     if (is.array(dir)) {
       const dirs = await Promise.all(dir.map(f => getDirectories(f, options)))
 
-      return deep.flatten(...dirs).filter(a => a)
+      return deep.flatten(...dirs).filter(a => is.str(a))
     }
 
     // Use recursive readdir with file types - single syscall, no per-file stat needed

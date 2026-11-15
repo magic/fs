@@ -1,6 +1,6 @@
 export function rmrf(
   dir: string,
-  opts?: {
-    dryRun?: boolean | undefined
+  rmrfOptions?: import('node:fs').RmOptions & {
+    dryRun?: boolean
   },
 ): Promise<boolean | undefined>

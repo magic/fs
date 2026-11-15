@@ -1,14 +1,31 @@
 {
   "name": "@magic/fs",
   "version": "0.0.40",
-  "author": "Wizards & Witches",
   "description": "nodejs fs promises + goodies",
-  "license": "AGPL-3.0",
   "homepage": "https://magic.github.io/fs",
-  "main": "src/index.js",
-  "types": "types/index.d.ts",
-  "module": "src/index.js",
+  "bugs": {
+    "url": "https://github.com/magic/fs/issues"
+  },
+  "license": "AGPL-3.0",
+  "author": "Wizards & Witches",
+  "contributors": [
+    {
+      "name": "jascha ehrenreich",
+      "github": "jaeh"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/magic/fs.git"
+  },
+  "files": [
+    "src",
+    "types"
+  ],
   "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "types/index.d.ts",
   "scripts": {
     "start": "npm test",
     "build": "tsc && npm run format",
@@ -25,16 +42,12 @@
     "tsc": "tsc --noEmit",
     "check": "npm run tsc"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
-  "engineStrict": true,
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/magic/fs.git"
-  },
-  "bugs": {
-    "url": "https://github.com/magic/fs/issues"
+  "dependencies": {
+    "@magic/deep": "0.1.22",
+    "@magic/error": "0.0.24",
+    "@magic/log": "0.1.23",
+    "@magic/mime-types": "0.0.24",
+    "@magic/types": "0.1.38"
   },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
@@ -48,21 +61,8 @@
     "@types/node": "26.0.1",
     "typescript": "6.0.3"
   },
-  "dependencies": {
-    "@magic/deep": "0.1.22",
-    "@magic/error": "0.0.24",
-    "@magic/log": "0.1.23",
-    "@magic/mime-types": "0.0.24",
-    "@magic/types": "0.1.38"
+  "engines": {
+    "node": ">=20.0.0"
   },
-  "files": [
-    "src",
-    "types"
-  ],
-  "contributors": [
-    {
-      "name": "jascha ehrenreich",
-      "github": "jaeh"
-    }
-  ]
+  "engineStrict": true
 }

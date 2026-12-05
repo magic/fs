@@ -57,11 +57,11 @@
     "@magic-modules/no-spy": "0.0.9",
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
-    "@magic/core": "0.0.161",
-    "@magic/format": "0.0.79",
-    "@magic/lint": "0.0.5",
-    "@magic/test": "0.3.56",
-    "@types/node": "26.6.6",
+    "@magic/core": "0.0.166",
+    "@magic/format": "0.0.85",
+    "@magic/lint": "0.0.8",
+    "@magic/test": "0.3.64",
+    "@types/node": "26.6.11",
     "typescript": "npm:@typescript/typescript6"
   },
   "engines": {

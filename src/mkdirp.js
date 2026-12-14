@@ -29,6 +29,12 @@ export const mkdirp = async (p, opts = {}) => {
       return true
     }
 
-    throw error(err)
+    /*
+     * Carry the errno through. error(err) overwrites `code` with its own name
+     * ('Unknown' → E_UNKNOWN), so a caller asking `err.code === 'ENOTDIR'` —
+     * "a parent component is a FILE" — could never tell, and every failure
+     * looked the same.
+     */
+    throw error(err, err.code)
   }
 }

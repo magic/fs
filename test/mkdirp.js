@@ -13,7 +13,32 @@ const before = () => {
   }
 }
 
+/*
+ * A parent component that is a FILE. The errno has to survive the wrap:
+ * error(err) overwrites `code` with its own name, so every failure arrived as
+ * E_UNKNOWN and `err.code === 'ENOTDIR'` never matched.
+ */
+const fileAsParent = path.join(process.cwd(), 'deep-mkdirp-file', 'iamafile.txt')
+
 export default [
+  {
+    fn: async () => {
+      await fs.rmrf(path.join(process.cwd(), 'deep-mkdirp-file'))
+      await fs.mkdirp(path.dirname(fileAsParent))
+      await fs.writeFile(fileAsParent, 'x')
+
+      try {
+        await fs.mkdirp(path.join(fileAsParent, 'deeper'))
+        return 'no error'
+      } catch (e) {
+        return e.code
+      } finally {
+        await fs.rmrf(path.join(process.cwd(), 'deep-mkdirp-file'))
+      }
+    },
+    expect: 'ENOTDIR',
+    info: 'mkdirp keeps the ENOTDIR errno when a parent is a file',
+  },
   {
     fn: tryCatch(fs.mkdirp),
     expect: t => t.name === 'E_ARG_EMPTY',

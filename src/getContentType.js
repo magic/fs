@@ -20,7 +20,11 @@ export const getContentType = uri => {
     throw error(`${libName}: need uri to be a string`, 'E_ARG_TYPE')
   }
 
-  const fileType = getFileType(uri)
+  /*
+   * Mime types are lowercase by spec and the table is keyed that way, while
+   * file extensions are whatever case the file system kept ('A.JS', 'A.JS.MAP').
+   */
+  const fileType = getFileType(uri).toLowerCase()
   let contentType = 'text/plain'
 
   const mimeTypes = /** @type {Record<string, string>} */ (mimes)

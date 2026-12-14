@@ -15,6 +15,22 @@ export default [
     expect: 'text/plain',
     info: 'unknown content returns text/plain',
   },
+  /*
+   * Extensions keep whatever case the file system kept ('A.JS' on a
+   * case-insensitive one); the mime table is keyed lowercase, so the lookup has
+   * to fold. Before, an uppercase extension missed the table entirely and
+   * every .JS file came back as text/plain.
+   */
+  {
+    fn: getContentType('file.JS'),
+    expect: 'text/javascript',
+    info: 'an uppercase extension still resolves its mime type',
+  },
+  {
+    fn: getContentType('file.js.map'),
+    expect: 'application/json',
+    info: 'a compound extension resolves its mime type',
+  },
   {
     fn: tryCatch(getContentType),
     expect: is.error,

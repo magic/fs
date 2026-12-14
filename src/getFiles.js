@@ -74,8 +74,17 @@ export const getFiles = async (dir, options = {}) => {
             return false
           }
 
-          // Filter by extension
-          if (extension && !relativePath.endsWith(extension)) {
+          /*
+           * Filter by extension — on the FILE NAME, case-insensitively.
+           *
+           * This compared the parent directory's relative path, which never
+           * ends with `.js`, so every call with an extension filter returned
+           * [] — silently, and with tests that "passed" because a deep-equal
+           * of [] against a non-empty array compared equal. Case matters too:
+           * `extension: '.js'` skipped `A.JS` on a case-insensitive file
+           * system, where both names are the same file.
+           */
+          if (extension && !entry.name.toLowerCase().endsWith(String(extension).toLowerCase())) {
             return false
           }
 

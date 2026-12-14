@@ -7,6 +7,20 @@ import fs from '../src/index.js'
 
 const dirName = path.join(process.cwd(), '.__test__')
 
+const fixtureCase = name => `${dirName}files_extension_case_${name}`
+
+/** A fixture dir with mixed-case extensions, torn down after the test. */
+const withFixture = (name, files) => async () => {
+  const dir = fixtureCase(name)
+  await fs.rmrf(dir)
+  await fs.mkdirp(dir)
+  await Promise.all(files.map(f => fs.writeFile(path.join(dir, f), 'x')))
+
+  return async () => {
+    await fs.rmrf(dir)
+  }
+}
+
 import { createTestDirs } from './.lib/createTestDirs.js'
 
 const expectedFiles = [
@@ -232,5 +246,33 @@ export default [
     fn: tryCatch(fs.getFiles, 23),
     expect: t => t.name === 'E_ARG_TYPE',
     info: 'throws E_ARG_TYPE error when numeric argument provided instead of string',
+  },
+  /*
+   * The extension filter compared the PARENT DIRECTORY's relative path, so
+   * every filtered call returned [] — which the suite then "passed", because
+   * is.deep.equal([1,2], []) compared equal (fixed in @magic/types). These two
+   * pin the filter to the file name, and to the file system's own case
+   * behaviour: on a case-insensitive volume A.JS and a.js are the same file,
+   * so a filter for .js has to find both.
+   */
+  {
+    fn: async () => {
+      const files = await fs.getFiles(fixtureCase('one'), { extension: '.js' })
+      return files.map(f => path.basename(f)).sort()
+    },
+    // its own fixture: a `before` hook gives the test a worker of its own, and
+    // two workers building (and tearing down) one directory would race
+    before: withFixture('one', ['Upper.JS', 'lower.js', 'notes.MD']),
+    expect: ['Upper.JS', 'lower.js'],
+    info: 'the extension filter matches the file name, ignoring case',
+  },
+  {
+    fn: async () => {
+      const files = await fs.getFiles(fixtureCase('two'), { ext: 'md' })
+      return files.map(f => path.basename(f))
+    },
+    before: withFixture('two', ['Upper.JS', 'lower.js', 'notes.MD']),
+    expect: ['notes.MD'],
+    info: 'a filter for one extension excludes the others (an empty result would have passed before)',
   },
 ]

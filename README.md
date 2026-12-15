@@ -352,12 +352,17 @@ update dependencies
 - better types
 - update dependencies
 
-##### 0.0.42 - unreleased
+##### 0.0.42
 
 - getFileType: dotfiles and trailing dots fall back to 'txt' instead of ''
 - getContentType: mime lookup folds extension case, so 'A.JS' resolves
 - getFiles: extension filter matches the file name, case-insensitively
 - mkdirp: the thrown error keeps the original errno, e.g. ENOTDIR
+- update dependencies
+
+##### 0.0.43 - unreleased
+
+- ...
 
 [npm-image]: https://img.shields.io/npm/v/@magic/fs.svg
 [npm-url]: https://www.npmjs.com/package/@magic/fs

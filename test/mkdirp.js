@@ -113,4 +113,26 @@ export default [
     expect: true,
     info: 'handles relative paths correctly by resolving to absolute paths',
   },
+  /*
+   * recursive mkdir does NOT throw EEXIST for an existing DIRECTORY — but it
+   * does when the path exists as a FILE. That branch returns true, it must
+   * not blow up.
+   */
+  {
+    fn: async () => {
+      const dir = path.join(process.cwd(), '.__test__mkdirp_eexist')
+      const file = path.join(dir, 'iamafile.txt')
+      await fs.rmrf(dir)
+      await fs.mkdirp(dir)
+      await fs.writeFile(file, 'x')
+
+      try {
+        return await fs.mkdirp(file)
+      } finally {
+        await fs.rmrf(dir)
+      }
+    },
+    expect: true,
+    info: 'returns true when the path exists as a file (EEXIST)',
+  },
 ]

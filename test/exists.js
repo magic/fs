@@ -1,3 +1,5 @@
+import path from 'path'
+
 import { tryCatch } from '@magic/test'
 
 import fs from '../src/index.js'
@@ -42,5 +44,15 @@ export default [
     fn: tryCatch(fs.exists, undefined),
     expect: t => t.name === 'E_ARG_EMPTY',
     info: 'throws E_ARG_EMPTY error when undefined argument provided',
+  },
+  /*
+   * Only ENOENT means "does not exist" — every other errno is a real failure
+   * and has to be rethrown with its code intact, not swallowed as false.
+   * A path component that is a FILE gives ENOTDIR.
+   */
+  {
+    fn: tryCatch(fs.exists, path.join('package.json', 'child')),
+    expect: t => t.code === 'ENOTDIR',
+    info: 'rethrows non-ENOENT errors (ENOTDIR when a path component is a file)',
   },
 ]

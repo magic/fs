@@ -1,5 +1,5 @@
 import path from 'path'
-import { tryCatch } from '@magic/test'
+import { is, tryCatch } from '@magic/test'
 
 import fs from '../src/index.js'
 
@@ -130,5 +130,39 @@ export default [
     },
     expect: true,
     info: 'dry run mode returns true but does not actually delete files',
+  },
+  /*
+   * rm with force: true never throws ENOENT — but callers can pass
+   * force: false explicitly. That ENOENT means "already gone" → true.
+   */
+  {
+    fn: async () => await fs.rmrf(path.join(dirName, 'non', 'existent', 'dir'), { force: false }),
+    expect: true,
+    info: 'returns true when rm throws ENOENT (force: false on a missing path)',
+  },
+  /*
+   * Any other rm failure (here: recursive: false on a NON-EMPTY dir) must be
+   * rethrown, not swallowed as "gone". The wrapped code depends on the node
+   * version's error naming (SystemError → E_SYSTEMERROR, Error → E_UNKNOWN),
+   * so only pin what matters: an error, with a code, that is not ENOENT.
+   */
+  {
+    fn: async () => {
+      const dir = path.join(process.cwd(), '.__test__rmrf_nonempty')
+      await fs.rmrf(dir)
+      await fs.mkdirp(dir)
+      await fs.writeFile(path.join(dir, 'afile.txt'), 'x')
+
+      try {
+        await fs.rmrf(dir, { recursive: false })
+        return 'no error'
+      } catch (e) {
+        return e
+      } finally {
+        await fs.rmrf(dir)
+      }
+    },
+    expect: t => is.error(t) && is.string(t.code) && t.code !== 'ENOENT',
+    info: 'rethrows non-ENOENT rm failures (recursive: false on a non-empty dir)',
   },
 ]

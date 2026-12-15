@@ -275,4 +275,13 @@ export default [
     expect: ['notes.MD'],
     info: 'a filter for one extension excludes the others (an empty result would have passed before)',
   },
+  /*
+   * Only ENOENT means "nothing here" → []. Any other errno (here: the path is
+   * a FILE, so readdir gives ENOTDIR) must be rethrown, with the code intact.
+   */
+  {
+    fn: tryCatch(fs.getFiles, 'package.json'),
+    expect: t => t.code === 'ENOTDIR',
+    info: 'rethrows non-ENOENT errors with their code (ENOTDIR for a file path)',
+  },
 ]

@@ -193,4 +193,51 @@ export default [
     expect: ['test', 'test/.lib'],
     info: 'default root dir is process.cwd and relative paths work',
   },
+  /*
+   * depth: false (explicitly) caps maxDepth at 1 — root plus direct children,
+   * no deeper recursion.
+   */
+  {
+    fn: async () => await fs.getDirectories('test', { depth: false }),
+    expect: ['test', 'test/.lib'],
+    info: 'depth false caps the walk at depth 1',
+  },
+  {
+    // numeric depth (without maxDepth) sets maxDepth to that depth
+    fn: async () => await fs.getDirectories('test', { depth: 1 }),
+    expect: ['test', 'test/.lib'],
+    info: 'numeric depth option sets the max depth',
+  },
+  /*
+   * noRoot with maxDepth 1 would exclude the root AND its children (they sit
+   * at depth 1... which is still allowed) — the +1 lift keeps children of the
+   * root in the result when the root itself is excluded.
+   */
+  {
+    fn: async () => await fs.getDirectories('test', { noRoot: true, maxDepth: 1 }),
+    expect: ['test/.lib'],
+    info: 'noRoot with maxDepth 1 lifts maxDepth so children of root are kept',
+  },
+  {
+    fn: async () =>
+      await fs.getDirectories(`${dirName}dirs_depth_false_noRoot`, {
+        noRoot: true,
+        depth: false,
+      }),
+    before: createTestDirs('dirs_depth_false_noRoot'),
+    expect: [
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', '[testing]'),
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', '[testing_threedot_deep]'),
+      path.join(
+        process.cwd(),
+        '.__test__dirs_depth_false_noRoot',
+        '[testing_threedot_deep]/[...testing]',
+      ),
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', 'test'),
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', 'test', 'deep'),
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', 'test2'),
+      path.join(process.cwd(), '.__test__dirs_depth_false_noRoot', 'test2', 'deep'),
+    ],
+    info: 'noRoot with depth false includes depth 1 and 2 dirs but not the root',
+  },
 ]

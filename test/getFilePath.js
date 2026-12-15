@@ -1,6 +1,6 @@
 import path from 'path'
 
-import { tryCatch } from '@magic/test'
+import { is, tryCatch } from '@magic/test'
 
 import fs from '../src/index.js'
 
@@ -44,5 +44,17 @@ export default [
     fn: async () => await fs.getFilePath(a => a, path.join(process.cwd(), 'test'), 'spec.js'),
     expect: path.join(process.cwd(), 'test', 'spec.js'),
     info: 'can concatenate paths correctly',
+  },
+  {
+    // no entry with that name in dir → undefined, no fn call
+    fn: async () => await fs.getFilePath(a => a, 'test', 'no_such_file.js'),
+    expect: is.undefined,
+    info: 'returns undefined when the file does not exist in dir',
+  },
+  {
+    // the entry is a DIRECTORY → fn gets called with the joined path + args
+    fn: async () => await fs.getFilePath(fs.getFiles, path.join(process.cwd(), 'test'), '.lib'),
+    expect: [path.join(process.cwd(), 'test', '.lib', 'createTestDirs.js')],
+    info: 'calls fn with the joined path when the entry is a directory',
   },
 ]

@@ -25,6 +25,11 @@ export const exists = async f => {
       return false
     }
 
-    throw error(err.message, err.code || err.name)
+    /*
+     * fs errors always carry a code (ENOENT is handled above, everything else
+     * — ENOTDIR, EACCES, … — arrives with one), so there is nothing to fall
+     * back to. error() maps a missing name to E_UNKNOWN anyway.
+     */
+    throw error(err.message, err.code)
   }
 }

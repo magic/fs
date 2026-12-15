@@ -91,8 +91,8 @@ export const getDirectories = async (dir, options = {}) => {
         // Use parentPath + name for correct full path with recursive readdir
         const fullPath = path.join(entry.parentPath, entry.name)
 
-        // Calculate depth relative to root
-        const relativePath = path.relative(root || dir, fullPath)
+        // Calculate depth relative to root (always set for string dirs above)
+        const relativePath = path.relative(root, fullPath)
         const entryDepth = relativePath.split(path.sep).filter(Boolean).length
 
         // Filter by minDepth and maxDepth
@@ -106,7 +106,7 @@ export const getDirectories = async (dir, options = {}) => {
       .filter(a => is.string(a))
       .filter(d => {
         const currentDepth = d
-          .replace(root || process.cwd(), '')
+          .replace(root, '')
           .split(path.sep)
           .filter(a => a).length
 

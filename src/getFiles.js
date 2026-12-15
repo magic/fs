@@ -1,7 +1,7 @@
 import path from 'node:path'
 
-import is from '@magic/types'
 import error from '@magic/error'
+import is from '@magic/types'
 
 import { fs } from './fs.js'
 

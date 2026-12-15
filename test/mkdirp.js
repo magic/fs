@@ -1,6 +1,6 @@
-import { tryCatch } from '@magic/test'
-
 import path from 'path'
+
+import { tryCatch } from '@magic/test'
 
 import fs from '../src/index.js'
 

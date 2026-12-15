@@ -1,5 +1,5 @@
-import { is } from '@magic/test'
 import mimes from '@magic/mime-types'
+import { is } from '@magic/test'
 
 import { getFileType } from '../src/getFileType.js'
 

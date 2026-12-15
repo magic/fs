@@ -1,6 +1,6 @@
-import { is, version, log } from '@magic/test'
-
 import fso from 'fs'
+
+import { is, version, log } from '@magic/test'
 
 import fs from '../src/index.js'
 

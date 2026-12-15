@@ -1,6 +1,7 @@
-import is from '@magic/types'
-import { fs } from './fs.js'
 import error from '@magic/error'
+import is from '@magic/types'
+
+import { fs } from './fs.js'
 
 const libName = '@magic/fs.mkdirp'
 

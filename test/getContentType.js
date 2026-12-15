@@ -1,5 +1,5 @@
-import { is, tryCatch } from '@magic/test'
 import mimes from '@magic/mime-types'
+import { is, tryCatch } from '@magic/test'
 
 import { getContentType } from '../src/getContentType.js'
 

@@ -1,8 +1,9 @@
-import { fs } from './fs.js'
 import { constants } from 'node:fs'
 
 import error from '@magic/error'
 import is from '@magic/types'
+
+import { fs } from './fs.js'
 
 const libName = '@magic/fs.exists'
 

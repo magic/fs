@@ -360,7 +360,11 @@ update dependencies
 - mkdirp: the thrown error keeps the original errno, e.g. ENOTDIR
 - update dependencies
 
-##### 0.0.43 - unreleased
+##### 0.0.43
+
+- update dependencies
+
+##### 0.0.44 - unreleased
 
 - ...
 

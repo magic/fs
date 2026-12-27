@@ -9,7 +9,7 @@ const libName = '@magic/fs.getFilePath'
 
 /**
  *
- * @param {import('./getFiles.js').getFiles | import('./getDirectories.js').getDirectories} fn
+ * @param {typeof import('./getFiles.js').getFiles | typeof import('./getDirectories.js').getDirectories} fn
  * @param {string} dir
  * @param {string} file
  * @param {number | {minDepth?: number, maxDepth?: number, depth?: number | false, extension?: string, ext?: string, root?: string}} [args]

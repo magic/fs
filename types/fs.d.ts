@@ -1,41 +1,13 @@
-export const fs: {
-  readonly exists: (f: import('node:fs').PathLike) => Promise<boolean>
-  readonly readdir: typeof fso.promises.readdir
-  readonly readDir: typeof fso.promises.readdir
-  readonly readFile: typeof fso.promises.readFile
-  readonly readfile: typeof fso.promises.readFile
-  readonly rmdir: typeof fso.promises.rmdir
-  readonly rmDir: typeof fso.promises.rmdir
-  readonly watch: typeof fso.watch
-  readonly access: typeof fso.promises.access
-  readonly constants: typeof fso.constants
-  readonly copyFile: typeof fso.promises.copyFile
-  readonly open: typeof fso.promises.open
-  readonly rename: typeof fso.promises.rename
-  readonly truncate: typeof fso.promises.truncate
-  readonly rm: typeof fso.promises.rm
-  readonly mkdir: typeof fso.promises.mkdir
-  readonly readlink: typeof fso.promises.readlink
-  readonly symlink: typeof fso.promises.symlink
-  readonly lstat: typeof fso.promises.lstat
-  readonly stat: typeof fso.promises.stat
-  readonly statfs: typeof fso.promises.statfs
-  readonly link: typeof fso.promises.link
-  readonly unlink: typeof fso.promises.unlink
-  readonly chmod: typeof fso.promises.chmod
-  readonly lchmod: typeof fso.promises.lchmod
-  readonly lchown: typeof fso.promises.lchown
-  readonly lutimes: typeof fso.promises.lutimes
-  readonly chown: typeof fso.promises.chown
-  readonly utimes: typeof fso.promises.utimes
-  readonly realpath: typeof fso.promises.realpath
-  readonly mkdtemp: typeof fso.promises.mkdtemp
-  readonly mkdtempDisposable: typeof fso.promises.mkdtempDisposable
-  readonly writeFile: typeof fso.promises.writeFile
-  readonly appendFile: typeof fso.promises.appendFile
-  readonly opendir: typeof fso.promises.opendir
-  readonly cp: typeof fso.promises.cp
-  readonly glob: typeof fso.promises.glob
+import fso, { constants } from 'node:fs'
+import { access } from 'node:fs/promises'
+export declare const fs: {
+  readonly Stats: typeof fso.Stats
+  readonly StatsFs: typeof fso.StatsFs
+  readonly Dirent: typeof fso.Dirent
+  readonly Dir: typeof fso.Dir
+  readonly ReadStream: typeof fso.ReadStream
+  readonly Utf8Stream: typeof fso.Utf8Stream
+  readonly WriteStream: typeof fso.WriteStream
   readonly renameSync: typeof fso.renameSync
   readonly truncateSync: typeof fso.truncateSync
   readonly ftruncate: typeof fso.ftruncate
@@ -97,13 +69,44 @@ export const fs: {
   readonly opendirSync: typeof fso.opendirSync
   readonly cpSync: typeof fso.cpSync
   readonly globSync: typeof fso.globSync
-  readonly Stats: typeof fso.Stats
-  readonly StatsFs: typeof fso.StatsFs
-  readonly Dirent: typeof fso.Dirent
-  readonly Dir: typeof fso.Dir
-  readonly ReadStream: typeof fso.ReadStream
-  readonly Utf8Stream: typeof fso.Utf8Stream
-  readonly WriteStream: typeof fso.WriteStream
   readonly promises: typeof fso.promises
+  readonly copyFile: typeof fso.promises.copyFile
+  readonly open: typeof fso.promises.open
+  readonly rename: typeof fso.promises.rename
+  readonly truncate: typeof fso.promises.truncate
+  readonly rm: typeof fso.promises.rm
+  readonly mkdir: typeof fso.promises.mkdir
+  readonly readlink: typeof fso.promises.readlink
+  readonly symlink: typeof fso.promises.symlink
+  readonly lstat: typeof fso.promises.lstat
+  readonly stat: typeof fso.promises.stat
+  readonly statfs: typeof fso.promises.statfs
+  readonly link: typeof fso.promises.link
+  readonly unlink: typeof fso.promises.unlink
+  readonly chmod: typeof fso.promises.chmod
+  readonly lchmod: typeof fso.promises.lchmod
+  readonly lchown: typeof fso.promises.lchown
+  readonly lutimes: typeof fso.promises.lutimes
+  readonly chown: typeof fso.promises.chown
+  readonly utimes: typeof fso.promises.utimes
+  readonly realpath: typeof fso.promises.realpath
+  readonly mkdtemp: typeof fso.promises.mkdtemp
+  readonly mkdtempDisposable: typeof fso.promises.mkdtempDisposable
+  readonly writeFile: typeof fso.promises.writeFile
+  readonly appendFile: typeof fso.promises.appendFile
+  readonly opendir: typeof fso.promises.opendir
+  readonly cp: typeof fso.promises.cp
+  readonly glob: typeof fso.promises.glob
+  readonly exists: (
+    /** @type {import('node:fs').PathLike} */ f: import('node:fs').PathLike,
+  ) => Promise<boolean>
+  readonly readdir: typeof fso.promises.readdir
+  readonly readDir: typeof fso.promises.readdir
+  readonly readFile: typeof fso.promises.readFile
+  readonly readfile: typeof fso.promises.readFile
+  readonly rmdir: typeof fso.promises.rmdir
+  readonly rmDir: typeof fso.promises.rmdir
+  readonly watch: typeof fso.watch
+  readonly access: typeof access
+  readonly constants: typeof constants
 }
-import fso from 'node:fs'

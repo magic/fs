@@ -1,120 +1,18 @@
-export const fs: {
-  readonly mkdirp: (
-    p: import('node:fs').PathLike,
-    opts?: import('node:fs').MakeDirectoryOptions,
-  ) => Promise<boolean>
-  readonly rmrf: (
-    dir: string,
-    rmrfOptions?: import('node:fs').RmOptions & {
-      dryRun?: boolean
-    },
-  ) => Promise<boolean | undefined>
-  readonly getFileType: (name: string) => string
-  readonly getDirectories: (
-    dir: string | string[],
-    options?:
-      | number
-      | false
-      | {
-          root?: string
-          maxDepth?: number
-          minDepth?: number
-          depth?: boolean | number
-          noRoot?: boolean
-        },
-  ) => Promise<string[]>
-  readonly getFiles: (
-    dir: string,
-    options?:
-      | number
-      | {
-          minDepth?: number
-          maxDepth?: number
-          depth?: number | false
-          extension?: string
-          ext?: string
-          root?: string
-        },
-  ) => Promise<string[]>
-  readonly exists: (f: import('node:fs').PathLike) => Promise<boolean>
-  readonly getContentType: (uri: string) => string
-  readonly getFilePath: (
-    fn:
-      | ((
-          dir: string,
-          options?:
-            | number
-            | {
-                minDepth?: number
-                maxDepth?: number
-                depth?: number | false
-                extension?: string
-                ext?: string
-                root?: string
-              },
-        ) => Promise<string[]>)
-      | ((
-          dir: string | string[],
-          options?:
-            | number
-            | false
-            | {
-                root?: string
-                maxDepth?: number
-                minDepth?: number
-                depth?: boolean | number
-                noRoot?: boolean
-              },
-        ) => Promise<string[]>),
-    dir: string,
-    file: string,
-    args?:
-      | number
-      | {
-          minDepth?: number
-          maxDepth?: number
-          depth?: number | false
-          extension?: string
-          ext?: string
-          root?: string
-        },
-  ) => Promise<string | string[] | undefined>
-  readonly readdir: typeof import('node:fs/promises').readdir
-  readonly readDir: typeof import('node:fs/promises').readdir
-  readonly readFile: typeof import('node:fs/promises').readFile
-  readonly readfile: typeof import('node:fs/promises').readFile
-  readonly rmdir: typeof import('node:fs/promises').rmdir
-  readonly rmDir: typeof import('node:fs/promises').rmdir
-  readonly watch: typeof import('node:fs').watch
-  readonly access: typeof import('node:fs/promises').access
-  readonly constants: typeof import('node:fs').constants
-  readonly copyFile: typeof import('node:fs/promises').copyFile
-  readonly open: typeof import('node:fs/promises').open
-  readonly rename: typeof import('node:fs/promises').rename
-  readonly truncate: typeof import('node:fs/promises').truncate
-  readonly rm: typeof import('node:fs/promises').rm
-  readonly mkdir: typeof import('node:fs/promises').mkdir
-  readonly readlink: typeof import('node:fs/promises').readlink
-  readonly symlink: typeof import('node:fs/promises').symlink
-  readonly lstat: typeof import('node:fs/promises').lstat
-  readonly stat: typeof import('node:fs/promises').stat
-  readonly statfs: typeof import('node:fs/promises').statfs
-  readonly link: typeof import('node:fs/promises').link
-  readonly unlink: typeof import('node:fs/promises').unlink
-  readonly chmod: typeof import('node:fs/promises').chmod
-  readonly lchmod: typeof import('node:fs/promises').lchmod
-  readonly lchown: typeof import('node:fs/promises').lchown
-  readonly lutimes: typeof import('node:fs/promises').lutimes
-  readonly chown: typeof import('node:fs/promises').chown
-  readonly utimes: typeof import('node:fs/promises').utimes
-  readonly realpath: typeof import('node:fs/promises').realpath
-  readonly mkdtemp: typeof import('node:fs/promises').mkdtemp
-  readonly mkdtempDisposable: typeof import('node:fs/promises').mkdtempDisposable
-  readonly writeFile: typeof import('node:fs/promises').writeFile
-  readonly appendFile: typeof import('node:fs/promises').appendFile
-  readonly opendir: typeof import('node:fs/promises').opendir
-  readonly cp: typeof import('node:fs/promises').cp
-  readonly glob: typeof import('node:fs/promises').glob
+import { getContentType } from './getContentType.js'
+import { getDirectories } from './getDirectories.js'
+import { getFilePath } from './getFilePath.js'
+import { getFiles } from './getFiles.js'
+import { getFileType } from './getFileType.js'
+import { mkdirp } from './mkdirp.js'
+import { rmrf } from './rmrf.js'
+export declare const fs: {
+  readonly Stats: typeof import('node:fs').Stats
+  readonly StatsFs: typeof import('node:fs').StatsFs
+  readonly Dirent: typeof import('node:fs').Dirent
+  readonly Dir: typeof import('node:fs').Dir
+  readonly ReadStream: typeof import('node:fs').ReadStream
+  readonly Utf8Stream: typeof import('node:fs').Utf8Stream
+  readonly WriteStream: typeof import('node:fs').WriteStream
   readonly renameSync: typeof import('node:fs').renameSync
   readonly truncateSync: typeof import('node:fs').truncateSync
   readonly ftruncate: typeof import('node:fs').ftruncate
@@ -176,13 +74,50 @@ export const fs: {
   readonly opendirSync: typeof import('node:fs').opendirSync
   readonly cpSync: typeof import('node:fs').cpSync
   readonly globSync: typeof import('node:fs').globSync
-  readonly Stats: typeof import('node:fs').Stats
-  readonly StatsFs: typeof import('node:fs').StatsFs
-  readonly Dirent: typeof import('node:fs').Dirent
-  readonly Dir: typeof import('node:fs').Dir
-  readonly ReadStream: typeof import('node:fs').ReadStream
-  readonly Utf8Stream: typeof import('node:fs').Utf8Stream
-  readonly WriteStream: typeof import('node:fs').WriteStream
   readonly promises: typeof import('node:fs/promises')
+  readonly copyFile: typeof import('node:fs/promises').copyFile
+  readonly open: typeof import('node:fs/promises').open
+  readonly rename: typeof import('node:fs/promises').rename
+  readonly truncate: typeof import('node:fs/promises').truncate
+  readonly rm: typeof import('node:fs/promises').rm
+  readonly mkdir: typeof import('node:fs/promises').mkdir
+  readonly readlink: typeof import('node:fs/promises').readlink
+  readonly symlink: typeof import('node:fs/promises').symlink
+  readonly lstat: typeof import('node:fs/promises').lstat
+  readonly stat: typeof import('node:fs/promises').stat
+  readonly statfs: typeof import('node:fs/promises').statfs
+  readonly link: typeof import('node:fs/promises').link
+  readonly unlink: typeof import('node:fs/promises').unlink
+  readonly chmod: typeof import('node:fs/promises').chmod
+  readonly lchmod: typeof import('node:fs/promises').lchmod
+  readonly lchown: typeof import('node:fs/promises').lchown
+  readonly lutimes: typeof import('node:fs/promises').lutimes
+  readonly chown: typeof import('node:fs/promises').chown
+  readonly utimes: typeof import('node:fs/promises').utimes
+  readonly realpath: typeof import('node:fs/promises').realpath
+  readonly mkdtemp: typeof import('node:fs/promises').mkdtemp
+  readonly mkdtempDisposable: typeof import('node:fs/promises').mkdtempDisposable
+  readonly writeFile: typeof import('node:fs/promises').writeFile
+  readonly appendFile: typeof import('node:fs/promises').appendFile
+  readonly opendir: typeof import('node:fs/promises').opendir
+  readonly cp: typeof import('node:fs/promises').cp
+  readonly glob: typeof import('node:fs/promises').glob
+  readonly readdir: typeof import('node:fs/promises').readdir
+  readonly readDir: typeof import('node:fs/promises').readdir
+  readonly readFile: typeof import('node:fs/promises').readFile
+  readonly readfile: typeof import('node:fs/promises').readFile
+  readonly rmdir: typeof import('node:fs/promises').rmdir
+  readonly rmDir: typeof import('node:fs/promises').rmdir
+  readonly watch: typeof import('node:fs').watch
+  readonly access: typeof import('node:fs/promises').access
+  readonly constants: typeof import('node:fs').constants
+  readonly mkdirp: typeof mkdirp
+  readonly rmrf: typeof rmrf
+  readonly getFileType: typeof getFileType
+  readonly getDirectories: typeof getDirectories
+  readonly getFiles: typeof getFiles
+  readonly exists: (f: import('node:fs').PathLike) => Promise<boolean>
+  readonly getContentType: typeof getContentType
+  readonly getFilePath: typeof getFilePath
 }
 export default fs
